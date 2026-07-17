@@ -36,7 +36,7 @@ This project was developed to learn and pass the AI and Conversational Assistant
 ## Models Used 🧠
 
 - **Embeddings**: `embed-multilingual-v3.0` from **Cohere**.
-- **MML**: `command-xlarge-nightly` from **Cohere**.
+- **LLM**: `command-xlarge-nightly` from **Cohere**.
 - **API**: **RapidAPI** Real-Time LinkedIn Scraper API [https://rapidapi.com/rockapis-rockapis-default/api/linkedin-data-api](https://rapidapi.com/rockapis-rockapis-default/api/linkedin-data-api) (for integrating LinkedIn).
 
 ## Code Description 👨‍💻
@@ -71,16 +71,20 @@ pip install -r requirements.txt
 ```
 
 Set up the environment variables:
-- Create a `.env` file in the root directory of the project.
-- Add the following API keys:
-  - Register on **RAPIDAPI**, subscribe for free to the API: [https://rapidapi.com/rockapis-rockapis-default/api/linkedin-data-api](https://rapidapi.com/rockapis-rockapis-default/api/linkedin-data-api) and place your API key:
-  ```bash
-  RAPIDAPI_KEY="your_api_key"
-  ```
-  - Register on **COHERE** and place your API key:
-  ```bash
-  COHERE_API_KEY="your_cohere_api_key"
-  ```
+
+```bash
+cp .env.example .env
+```
+
+Then add your own credentials to `.env`:
+
+```dotenv
+RAPIDAPI_KEY="your_api_key"
+COHERE_API_KEY="your_cohere_api_key"
+```
+
+- Register on **RapidAPI** and subscribe to the [LinkedIn Data API](https://rapidapi.com/rockapis-rockapis-default/api/linkedin-data-api).
+- Create a **Cohere** API key for embeddings and chat generation.
 
 Run the application:
 ```bash
@@ -89,10 +93,17 @@ streamlit run LinkedInIARAGTarnowski.py
 
 And you're ready to go!
 
+## Security and Data Handling 🔐
+
+- Never commit `.env` or `.streamlit/secrets.toml`; both are ignored by Git.
+- Use separate development credentials and rotate any key that is accidentally exposed.
+- Review the LinkedIn Data API provider's terms and privacy requirements before processing personal data.
+- Avoid entering sensitive personal information in prompts or storing API responses longer than necessary.
+
 ## Main Files 📂
 - **LinkedInIARAGTarnowski.py**: The main file managing the Streamlit user interface.
 - **requirements.txt**: Contains all the dependencies needed to run the project.
-- **.env**: Manages configurations, including the API keys.
+- **.env.example**: Documents the required environment variables without storing secrets.
 
 ## Contributions 🤝
 
